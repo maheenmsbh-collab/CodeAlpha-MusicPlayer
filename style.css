@@ -1,0 +1,215 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #333;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Floating musical notes */
+body::before {
+  content: "♫ ♪ ♬";
+  font-size: 100px;
+  color: rgba(255, 255, 255, 0.08);
+  position: absolute;
+  top: 10%;
+  left: 20%;
+  animation: float 10s infinite ease-in-out alternate;
+}
+
+body::after {
+  content: "♪ ♩ ♭";
+  font-size: 120px;
+  color: rgba(255, 255, 255, 0.08);
+  position: absolute;
+  bottom: 15%;
+  right: 15%;
+  animation: float 12s infinite ease-in-out alternate-reverse;
+}
+
+/* Heading */
+.main-heading {
+  font-size: 42px;
+  color: white;
+  text-shadow: 2px 4px 8px rgba(0, 0, 0, 0.5);
+  margin-bottom: 25px;
+  animation: fadeInDown 1.5s ease;
+}
+
+/* Player Card (Glassmorphism) */
+.player {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border-radius: 25px;
+  width: 450px;
+  padding: 30px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+  text-align: center;
+  animation: scaleUp 1s ease;
+}
+
+/* Album Art */
+.album-art {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.album-art img {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 6px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.25);
+  animation: spin 15s linear infinite;
+  animation-play-state: paused;
+}
+
+.album-art img.playing {
+  animation-play-state: running;
+}
+
+/* Song Info */
+.now-playing h2 {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #fff;
+  animation: fadeIn 1s ease;
+}
+
+.now-playing h4 {
+  font-size: 15px;
+  color: #ddd;
+  margin-bottom: 20px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* Controls */
+.controls button {
+  font-size: 28px;
+  margin: 0 12px;
+  padding: 15px;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  background: #2a5298;
+  color: white;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.controls button:hover {
+  background: #1e3c72;
+  transform: scale(1.1);
+}
+
+/* Progress bar */
+.progress-container {
+  margin: 20px 0;
+}
+
+#progress {
+  width: 100%;
+  cursor: pointer;
+}
+
+/* Volume */
+.volume-container {
+  margin: 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+
+#volume {
+  width: 60%;
+  margin-left: 10px;
+}
+
+/* Playlist */
+.playlist {
+  margin-top: 25px;
+  text-align: left;
+}
+
+.playlist h3 {
+  font-size: 18px;
+  color: #fff;
+  margin-bottom: 12px;
+}
+
+.playlist ul {
+  list-style: none;
+  max-height: 150px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.playlist li {
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 15px;
+  color: #eee;
+}
+
+.playlist li:hover {
+  background: rgba(255, 255, 255, 0.15);
+  transform: translateX(5px);
+}
+
+.playlist li.active {
+  background: #2a5298;
+  color: white;
+  font-weight: bold;
+}
+
+/* Animations */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.9); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+  from { transform: translateY(0); }
+  to { transform: translateY(30px); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
